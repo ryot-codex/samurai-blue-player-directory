@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMURAI BLUE 選手名鑑 — 2026 FIFA World Cup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#070d24; --navy2:#0c1640; --card:#101c4d; --card2:#0d1740;
+  --ink:#eaf0ff; --muted:#9aa9d6; --line:rgba(150,170,230,.16);
+  --crimson:#e0233a; --crimson2:#ff3b52; --gold:#f4c14b;
+  --gk:#f4c14b; --df:#39d3c6; --mf:#ff4d63;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--navy); color:var(--ink);
+  font-family:"Zen Kaku Gothic New",sans-serif; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+/* atmospheric background */
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:
+   radial-gradient(1100px 700px at 78% -8%, rgba(224,35,58,.20), transparent 60%),
+   radial-gradient(900px 600px at 12% 8%, rgba(57,150,255,.16), transparent 60%),
+   radial-gradient(1200px 900px at 50% 120%, rgba(244,193,75,.08), transparent 60%),
+   linear-gradient(180deg,#070d24,#060a1c 60%,#04081a);
+}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.05;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:54px 22px 30px;text-align:center;overflow:hidden}
+.rays{position:absolute;top:-160px;left:50%;transform:translateX(-50%);width:760px;height:760px;z-index:0;
+  opacity:.5;mix-blend-mode:screen;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:translateX(-50%) rotate(360deg)}}
+.rays span{position:absolute;top:50%;left:50%;width:50%;height:46px;transform-origin:0 50%;
+  background:linear-gradient(90deg,rgba(224,35,58,.5),transparent 78%)}
+.hero>*{position:relative;z-index:1}
+.eyebrow{font-family:"Anton";letter-spacing:.42em;font-size:13px;color:var(--gold);
+  text-transform:uppercase;padding-left:.42em}
+.flag{display:inline-flex;align-items:center;gap:11px;margin:14px 0 6px}
+.flag i{width:13px;height:13px;border-radius:50%;background:var(--crimson);
+  box-shadow:0 0 26px 4px rgba(224,35,58,.7)}
+.flag b{font-family:"Anton";letter-spacing:.12em;font-size:clamp(15px,4.6vw,20px);color:#cdd8ff}
+h1{font-family:"Shippori Mincho B1",serif;font-weight:800;
+  font-size:clamp(46px,15vw,104px);line-height:.92;letter-spacing:.04em;
+  background:linear-gradient(180deg,#fff,#bcd0ff 60%,#7e97e0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 4px 40px rgba(120,150,255,.25);margin:4px 0}
+.subt{font-family:"Anton";letter-spacing:.34em;font-size:clamp(11px,3.3vw,16px);
+  color:var(--muted);margin-top:10px;text-transform:uppercase;padding-left:.34em}
+.hr{width:64px;height:3px;margin:22px auto 0;border-radius:3px;
+  background:linear-gradient(90deg,transparent,var(--crimson),transparent)}
+
+/* ===== CONTROLS ===== */
+.controls{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);
+  background:rgba(7,11,30,.78);border-bottom:1px solid var(--line);
+  padding:13px 16px;display:flex;flex-direction:column;gap:11px;align-items:center}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.fbtn{font-family:"Zen Kaku Gothic New";font-weight:700;font-size:13.5px;color:var(--muted);
+  background:transparent;border:1.4px solid var(--line);border-radius:999px;
+  padding:8px 17px;cursor:pointer;transition:.22s;display:flex;align-items:center;gap:7px}
+.fbtn .c{font-family:"Anton";font-size:11px;opacity:.6}
+.fbtn:hover{color:var(--ink);border-color:rgba(150,170,230,.4)}
+.fbtn.on{color:#fff;border-color:transparent;background:linear-gradient(135deg,var(--crimson),#b3142a);
+  box-shadow:0 6px 20px rgba(224,35,58,.4)}
+.fbtn.on .c{opacity:.85}
+.search{position:relative;width:min(440px,100%)}
+.search input{width:100%;background:rgba(255,255,255,.05);border:1.4px solid var(--line);
+  color:var(--ink);border-radius:999px;padding:10px 16px 10px 40px;font-family:inherit;font-size:14px;outline:none;transition:.2s}
+.search input:focus{border-color:rgba(244,193,75,.5);background:rgba(255,255,255,.08)}
+.search input::placeholder{color:#6f7fb0}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:#6f7fb0;fill:none;stroke-width:2}
+
+/* ===== GRID ===== */
+.wrap{max-width:1280px;margin:0 auto;padding:30px 16px 70px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+
+.card{position:relative;background:linear-gradient(165deg,var(--card),var(--card2));
+  border:1px solid var(--line);border-radius:20px;padding:22px 22px 18px;overflow:hidden;
+  box-shadow:0 16px 40px -20px rgba(0,0,0,.7);transition:transform .3s,box-shadow .3s,border-color .3s;
+  opacity:0;transform:translateY(22px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px);border-color:rgba(150,170,230,.36);
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.85)}
+.card::before{content:"";position:absolute;inset:0;border-radius:20px;padding:1px;pointer-events:none;
+  background:linear-gradient(160deg,var(--edge,rgba(255,77,99,.5)),transparent 42%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.num{position:absolute;top:-22px;right:6px;font-family:"Anton";font-size:128px;line-height:1;
+  color:transparent;-webkit-text-stroke:1.4px rgba(180,200,255,.13);user-select:none;z-index:0}
+.row1{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pos{font-family:"Anton";font-size:12px;letter-spacing:.08em;padding:5px 11px;border-radius:7px;
+  color:#08112e;background:var(--pc,#fff)}
+.numbadge{font-family:"Anton";font-size:14px;color:var(--muted);letter-spacing:.05em}
+.numbadge b{color:var(--pc);font-size:19px}
+
+.name{position:relative;z-index:1;font-family:"Shippori Mincho B1",serif;font-weight:800;
+  font-size:30px;line-height:1.15;letter-spacing:.02em;color:#fff}
+.en{font-family:"Anton";font-size:12.5px;letter-spacing:.22em;color:var(--pc);
+  text-transform:uppercase;margin-top:3px;opacity:.92}
+.club{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px;font-weight:500;margin-top:11px}
+.club svg{width:13px;height:13px;stroke:var(--pc);fill:none;stroke-width:2;flex:none}
+
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 4px;position:relative;z-index:1}
+.tag{font-size:11.5px;font-weight:700;color:#dfe7ff;background:rgba(150,170,230,.12);
+  border:1px solid var(--line);border-radius:999px;padding:4px 11px}
+
+.intro{position:relative;z-index:1;font-size:14px;color:#d6deff;margin-top:14px;font-weight:500}
+
+.watch{position:relative;z-index:1;margin-top:14px;background:rgba(244,193,75,.08);
+  border:1px solid rgba(244,193,75,.22);border-radius:12px;padding:11px 13px}
+.watch .lbl{display:flex;align-items:center;gap:6px;font-family:"Anton";font-size:11px;
+  letter-spacing:.14em;color:var(--gold);text-transform:uppercase;margin-bottom:4px}
+.watch .lbl svg{width:14px;height:14px;stroke:var(--gold);fill:none;stroke-width:2}
+.watch p{font-size:13.5px;color:#f3ecd6}
+
+.memo{position:relative;z-index:1;margin-top:12px;padding-left:14px;border-left:3px solid var(--crimson);
+  font-size:13px;color:#c3cdf2;font-style:italic}
+
+.foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;
+  gap:8px;margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
+.verif{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.verif .dot{width:7px;height:7px;border-radius:50%;background:#39d3c6;box-shadow:0 0 8px #39d3c6}
+.src{font-size:11px;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:4px;transition:.2s}
+.src:hover{color:var(--gold)}
+.src svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
+
+.empty{text-align:center;color:var(--muted);padding:60px 0;font-size:15px;display:none}
+.footer{text-align:center;color:#5d6da0;font-size:12px;padding:30px 16px 50px;line-height:1.9}
+.footer a{color:#8b9bd0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="rays" id="rays"></div>
+  <div class="eyebrow">FIFA WORLD CUP 2026</div>
+  <div class="flag"><i></i><b>JAPAN NATIONAL TEAM</b><i></i></div>
+  <h1>選手名鑑</h1>
+  <div class="subt">SAMURAI BLUE · 26 PLAYERS</div>
+  <div class="hr"></div>
+</header>
+
+<nav class="controls">
+  <div class="filters" id="filters"></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" type="text" placeholder="名前・クラブ・タグで検索…" autocomplete="off">
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">該当する選手が見つかりません</div>
+</main>
+
+<footer class="footer">
+  出典：日本サッカー協会（JFA）公式サイト ／ 最終確認 2026-05-31<br>
+  本名鑑は添付データをもとに作成した非公式の観戦用ガイドです。
+</footer>
+
+<script>
+const PLAYERS = [{"num": 1, "pos": "GK", "jp": "鈴木 彩艶", "en": "SUZUKI Zion", "club": "パルマ・カルチョ／イタリア", "tags": "フィジカル, ロングスロー", "intro": "圧倒的な身体能力と飛距離を誇るロングキックが武器", "kan": "ピンチを救うセービングと前線への高速フィード", "memo": "欧州で揉まれる若き大型守護神", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 12, "pos": "GK", "jp": "大迫 敬介", "en": "OSAKO Keisuke", "club": "サンフレッチェ広島", "tags": "シュートストップ, 反射神経", "intro": "驚異的な反射神経でゴールを死守する広島の守護神", "kan": "至近距離からの鋭いシュートセーブに注目", "memo": "安定感があり国際大会の経験も豊富", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 23, "pos": "GK", "jp": "早川 友基", "en": "HAYAKAWA Tomoki", "club": "鹿島アントラーズ", "tags": "ビルドアップ, セービング", "intro": "守備範囲が広く、足元の技術に定評があるGK", "kan": "正確なフィードによる攻撃の起点に注目", "memo": "Jリーグで抜群の安定感を誇る", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 2, "pos": "DF", "jp": "菅原 由勢", "en": "SUGAWARA Yukinari", "club": "ヴェルダー・ブレーメン／ドイツ", "tags": "クロス, 攻撃参加", "intro": "果敢なオーバーラップと高精度のクロスで好機を演出", "kan": "右サイドを切り裂くドリブルと絶妙なクロス", "memo": "攻撃的サイドバックとしての存在感が光る", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 3, "pos": "DF", "jp": "谷口 彰悟", "en": "TANIGUCHI Shogo", "club": "シントトロイデンVV／ベルギー", "tags": "カバーリング, キャプテンシー", "intro": "冷静沈着なプレーと高い統率力で守備を支えるセンターバック", "kan": "的確なポジショニングとラインコントロール", "memo": "空中戦も強く頼れる存在", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 4, "pos": "DF", "jp": "板倉 滉", "en": "ITAKURA Kou", "club": "アヤックス／オランダ", "tags": "対人守備, ビルドアップ", "intro": "高い守備能力と攻撃の起点となるパスセンスを併せ持つ", "kan": "相手FWを封じ込める強固な1対1の守備", "memo": "攻守にわたって日本の軸となるDF", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 5, "pos": "DF", "jp": "長友 佑都", "en": "NAGATOMO Yuto", "club": "FC東京", "tags": "スタミナ, 1対1の強さ", "intro": "無尽蔵のスタミナと熱いメンタルでチームを鼓舞する鉄人", "kan": "サイドでの激しい上下運動と執念のディフェンス", "memo": "経験値はチーム随一のレジェンド", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 16, "pos": "DF", "jp": "渡辺 剛", "en": "WATANABE Tsuyoshi", "club": "フェイエノールト／オランダ", "tags": "空中戦, スライディング", "intro": "圧倒的な高さを誇り、セットプレーでも脅威となるDF", "kan": "ヘディングの強さと体を張ったシュートブロック", "memo": "欧州で評価を高めているCB", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 20, "pos": "DF", "jp": "瀬古 歩夢", "en": "SEKO Ayumu", "club": "ル・アーヴルAC／フランス", "tags": "フィード力, 対人強さ", "intro": "両足から精度の高いパスを配給できる現代的なDF", "kan": "後方からの正確なロングフィードに注目", "memo": "フランスで成長を続ける期待のCB", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 21, "pos": "DF", "jp": "伊藤 洋輝", "en": "ITO Hiroki", "club": "バイエルン・ミュンヘン／ドイツ", "tags": "高精度キック, ユーティリティ", "intro": "左足から放たれる正確なロングパスと強固な守備が特徴", "kan": "左サイドからの鋭いクロスと縦へのフィード", "memo": "名門バイエルンで磨かれた実力に注目", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 22, "pos": "DF", "jp": "冨安 健洋", "en": "TOMIYASU Takehiro", "club": "アヤックス／オランダ", "tags": "インターセプト, 万能型", "intro": "世界トップクラスの守備力を持ち、複数のポジションをこなす", "kan": "圧倒的な1対1の強さと冷静な状況判断", "memo": "怪我からの完全復活に期待がかかる大黒柱", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 25, "pos": "DF", "jp": "鈴木 淳之介", "en": "SUZUKI Junnosuke", "club": "FCコペンハーゲン／デンマーク", "tags": "戦術眼, 展開力", "intro": "中盤もこなせる足元の技術と高い戦術理解度を持つDF", "kan": "冷静なリスクマネジメントと縦パスの意識", "memo": "デンマークで台頭する新星DF", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 6, "pos": "MF/FW", "jp": "遠藤 航", "en": "ENDO Wataru", "club": "リバプールFC／イングランド", "tags": "デュエル, ボール奪取", "intro": "圧倒的なデュエル勝利数を誇る日本の頼れるキャプテン", "kan": "中盤での激しいボール奪取とセカンドボールの回収", "memo": "リバプールで鍛え上げられた世界の「デュエル王」", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 7, "pos": "MF/FW", "jp": "田中 碧", "en": "TANAKA Ao", "club": "リーズ・ユナイテッド／イングランド", "tags": "得点力, 中盤のダイナモ", "intro": "攻守のバランス感覚に優れ、勝負強いゴールが魅力のMF", "kan": "機を見たゴール前への飛び出しと正確なミドルシュート", "memo": "大舞台でゴールを決める勝負強さが魅力", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 8, "pos": "MF/FW", "jp": "久保 建英", "en": "KUBO Takefusa", "club": "レアル・ソシエダード／スペイン", "tags": "テクニック, チャンスメイク", "intro": "世界レベルのテクニックと創造性を持つ日本の若き至宝", "kan": "密集地帯を打開するドリブルと決定的なラストパス", "memo": "スペインで圧倒的な存在感を放つ天才MF", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 9, "pos": "MF/FW", "jp": "後藤 啓介", "en": "GOTO Keisuke", "club": "シントトロイデンVV／ベルギー", "tags": "サイズ, 得点感覚", "intro": "長身を活かしたプレーと高い得点能力を誇る期待の大型FW", "kan": "空中戦の強さとゴール前での嗅覚に注目", "memo": "ベルギーで覚醒を目指す将来のエース候補", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 10, "pos": "MF/FW", "jp": "堂安 律", "en": "DOAN Ritsu", "club": "アイントラハト・フランクフルト／ドイツ", "tags": "カットイン, 強いメンタル", "intro": "強烈な左足のシュートと大舞台での強さを持つアタッカー", "kan": "右サイドから中央へのカットインと強烈なシュート", "memo": "「日本の10番」としての決定力に期待", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 11, "pos": "MF/FW", "jp": "前田 大然", "en": "MAEDA Daizen", "club": "セルティック／スコットランド", "tags": "爆速スプリント, 前線プレッシング", "intro": "驚異的な走力で前線から激しいプレスをかけ続ける韋駄天", "kan": "相手DFに一瞬で襲いかかるスプリントと守備貢献", "memo": "チームの守備のスイッチを入れるスプリンター", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 13, "pos": "MF/FW", "jp": "中村 敬斗", "en": "NAKAMURA Keito", "club": "スタッド・ランス／フランス", "tags": "決定力, ドリブル", "intro": "左サイドからカットインして放つ高精度のシュートが武器", "kan": "ペナルティエリア付近からの狙い澄ましたシュート", "memo": "代表でも高い得点率を誇るアタッカー", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 14, "pos": "MF/FW", "jp": "伊東 純也", "en": "ITO Junya", "club": "KRCゲンク／ベルギー", "tags": "スピード, ドリブル", "intro": "圧倒的なスピードで右サイドを圧倒するスピードスター", "kan": "縦への突破力と鋭いラストパス", "memo": "一瞬でチャンスを創り出す快速ウインガー", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 15, "pos": "MF/FW", "jp": "鎌田 大地", "en": "KAMADA Daichi", "club": "クリスタル・パレス／イングランド", "tags": "チャンスメイク, 決定力", "intro": "高い技術と戦術眼で攻撃をリンクさせるプレースメーカー", "kan": "バイタルエリアでの決定的なパスと滑らかな反転", "memo": "プレミアリーグで活躍するチャンスメーカー", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 17, "pos": "MF/FW", "jp": "鈴木 唯人", "en": "SUZUKI Yuito", "club": "SCフライブルク／ドイツ", "tags": "ドリブル, 攻撃センス", "intro": "独特のリズムのドリブルと高い攻撃センスを持つアタッカー", "kan": "相手守備を切り裂くドリブルとシュート技術", "memo": "ドイツでさらなる進化を遂げる期待の才能", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 18, "pos": "MF/FW", "jp": "上田 綺世", "en": "UEDA Ayase", "club": "フェイエノールト／オランダ", "tags": "得点力, ポストプレー", "intro": "強烈なシュートと圧倒的な跳躍力を誇る日本のエースFW", "kan": "どんな体勢からでもゴールを狙うシュートセンス", "memo": "前線での圧倒的な得点感覚に注目", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 19, "pos": "MF/FW", "jp": "小川 航基", "en": "OGAWA Koki", "club": "NECナイメヘン／オランダ", "tags": "ストライカー, 前線キープ", "intro": "前線での身体を張ったキープと高い得点感覚を持つFW", "kan": "エリア内でのポジショニングとヘディングシュート", "memo": "オランダでゴールを量産中のストライカー", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 24, "pos": "MF/FW", "jp": "佐野 海舟", "en": "SANO Kaishu", "club": "マインツ05／ドイツ", "tags": "ボール奪取, 前進推進力", "intro": "鋭い予測によるボール奪取とそこからの推進力が特徴", "kan": "中盤でのインターセプトと力強い縦へのドリブル", "memo": "ブンデスリーガで磨かれた強烈な刈り取り能力", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}, {"num": 26, "pos": "MF/FW", "jp": "塩貝 健人", "en": "SHIOGAI Kento", "club": "VfLヴォルフスブルク／ドイツ", "tags": "フィジカル, 突破力", "intro": "圧倒的な身体能力と縦への突破力が魅力の若手FW", "kan": "果敢なゴールへのアタックとパワフルなプレー", "memo": "急成長を遂げる若きストライカー", "url": "https://www.jfa.jp/samuraiblue/worldcup_2026/member.html", "date": "2026-05-31", "status": "確認済み"}];
+
+// rising-sun rays
+const rays=document.getElementById('rays');
+for(let i=0;i<24;i++){const s=document.createElement('span');s.style.transform=`rotate(${i*15}deg)`;rays.appendChild(s);}
+
+const posMeta={
+  'GK':{c:'var(--gk)',label:'GK',group:'GK'},
+  'DF':{c:'var(--df)',label:'DF',group:'DF'},
+  'MF/FW':{c:'var(--mf)',label:'MF/FW',group:'MFFW'}
+};
+const groups=[
+  {id:'ALL',label:'すべて',test:()=>true},
+  {id:'GK',label:'GK',test:p=>p.pos==='GK'},
+  {id:'DF',label:'DF',test:p=>p.pos==='DF'},
+  {id:'MFFW',label:'MF・FW',test:p=>p.pos==='MF/FW'},
+];
+let active='ALL', query='';
+
+const filtersEl=document.getElementById('filters');
+groups.forEach(g=>{
+  const n=PLAYERS.filter(g.test).length;
+  const b=document.createElement('button');
+  b.className='fbtn'+(g.id==='ALL'?' on':'');
+  b.dataset.id=g.id;
+  b.innerHTML=`${g.label}<span class="c">${n}</span>`;
+  b.onclick=()=>{active=g.id;[...filtersEl.children].forEach(x=>x.classList.toggle('on',x.dataset.id===g.id));render();};
+  filtersEl.appendChild(b);
+});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
+
+const grid=document.getElementById('grid');
+const empty=document.getElementById('empty');
+const ICON={pin:'<svg viewBox="0 0 24 24"><path d="M12 21s-7-7.2-7-12a7 7 0 0114 0c0 4.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.4"/></svg>',
+  eye:'<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  link:'<svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>'};
+
+function card(p){
+  const m=posMeta[p.pos];
+  const tags=p.tags.split(',').map(t=>`<span class="tag">${t.trim()}</span>`).join('');
+  return `<article class="card" style="--pc:${m.c};--edge:color-mix(in srgb, ${m.c} 55%, transparent)">
+    <div class="num">${p.num}</div>
+    <div class="row1">
+      <span class="pos">${m.label}</span>
+      <span class="numbadge">NO.<b>${p.num}</b></span>
+    </div>
+    <div class="name">${p.jp}</div>
+    <div class="en">${p.en}</div>
+    <div class="club">${ICON.pin}<span>${p.club}</span></div>
+    <div class="tags">${tags}</div>
+    <p class="intro">${p.intro}</p>
+    <div class="watch"><div class="lbl">${ICON.eye} ここに注目</div><p>${p.kan}</p></div>
+    <div class="memo">${p.memo}</div>
+    <div class="foot">
+      <span class="verif"><span class="dot"></span>${p.status} · ${p.date}</span>
+      <a class="src" href="${p.url}" target="_blank" rel="noopener">出典 ${ICON.link}</a>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const g=groups.find(x=>x.id===active);
+  const list=PLAYERS.filter(g.test).filter(p=>{
+    if(!query) return true;
+    return (p.jp+p.en+p.club+p.tags+p.intro).toLowerCase().includes(query);
+  });
+  grid.innerHTML=list.map(card).join('');
+  empty.style.display=list.length?'none':'block';
+  const cards=[...grid.children];
+  const io=new IntersectionObserver((es)=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.06});
+  cards.forEach((c,i)=>{c.style.transitionDelay=(Math.min(i,8)*45)+'ms';io.observe(c);});
+}
+render();
+</script>
+</body>
+</html>
